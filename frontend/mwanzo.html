@@ -17,7 +17,15 @@
       background-color: #fff;
       box-shadow: 0 0 8px rgba(0,0,0,0.1);
     }
-        
+        #searchInput {
+  width: 60%;
+  padding: 12px;
+  margin-top: 20px;
+  border: 2px solid #333;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
      
   .parts-gallery {
     display: flex;
@@ -71,6 +79,7 @@
 </head>
 <body>
   <h1>Spare Parts Finder</h1>
+<input type="text" id="searchInput" placeholder="Search for a spare part..." />
 
   <div class="parts-gallery">
     <img src="brakepad 1.jpg" alt="Brake">
@@ -94,6 +103,27 @@
 
   <script>
     console.log("Spare Parts Finder ready!");
+
+    
+  const searchInput = document.getElementById('searchInput');
+  const images = document.querySelectorAll('.parts-gallery img');
+
+  searchInput.addEventListener('input', function() {
+    const searchTerm = this.value.toLowerCase();
+
+    images.forEach(img => {
+      const altText = img.alt.toLowerCase();
+      if (altText.includes(searchTerm)) {
+        img.style.display = 'inline';
+      } else {
+        img.style.display = 'none';
+      }
+    });
+  });
+
+  console.log("Spare Parts Finder ready!");
+
+
   </script>
 </body>
 </html>
